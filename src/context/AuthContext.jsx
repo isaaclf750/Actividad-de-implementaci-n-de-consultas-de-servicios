@@ -1,0 +1,26 @@
+import { createContext, useState } from "react"
+
+export const AuthContext = createContext()
+
+export function AuthProvider({ children }) {
+
+  const [isAuth, setIsAuth] = useState(
+    localStorage.getItem("token") ? true : false
+  )
+
+  const login = (token) => {
+    localStorage.setItem("token", token)
+    setIsAuth(true)
+  }
+
+  const logout = () => {
+    localStorage.removeItem("token")
+    setIsAuth(false)
+  }
+
+  return (
+    <AuthContext.Provider value={{ isAuth, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
